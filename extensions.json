@@ -16,6 +16,31 @@
       "update_url": "https://github.com/licyk/hanafubuki-ext-deepseek-harness/releases/latest/download/latest.json"
     },
     {
+      "id": "io.github.licyk.desktop-pet",
+      "name": {
+        "en": "Hana · Desktop pet",
+        "zh": "小花 · 桌宠"
+      },
+      "author": "licyk",
+      "description": {
+        "en": "A little cat companion for your workspace, instance manager or desktop.",
+        "zh": "一只会挥手、打盹的猫娘，陪你在主界面、实例管理或桌面上工作。"
+      },
+      "reference": "https://github.com/licyk/hanafubuki-ext-desktop-pet",
+      "update_url": "https://github.com/licyk/hanafubuki-ext-desktop-pet/releases/latest/download/latest.json"
+    },
+    {
+      "id": "io.github.licyk.hoshimi",
+      "name": "Hoshimi",
+      "author": "licyk",
+      "description": {
+        "en": "Manage a local Hoshimi model API for applications and Hanafubuki Agent.",
+        "zh": "管理本地 Hoshimi 服务，为应用和 Hanafubuki Agent 提供模型接口。"
+      },
+      "reference": "https://github.com/licyk/hanafubuki-ext-hoshimi",
+      "update_url": "https://github.com/licyk/hanafubuki-ext-hoshimi/releases/latest/download/latest.json"
+    },
+    {
       "id": "io.github.licyk.llama-cpp",
       "name": "llama.cpp",
       "author": "licyk",
@@ -25,6 +50,20 @@
       },
       "reference": "https://github.com/licyk/hanafubuki-ext-llama-cpp",
       "update_url": "https://github.com/licyk/hanafubuki-ext-llama-cpp/releases/latest/download/latest.json"
+    },
+    {
+      "id": "io.github.licyk.performance-monitor",
+      "name": {
+        "en": "Performance monitor",
+        "zh": "性能监测"
+      },
+      "author": "licyk",
+      "description": {
+        "en": "View CPU, memory, graphics and disk activity in the title bar and a floating monitor.",
+        "zh": "在顶部栏和悬浮窗查看 CPU、内存、各张显卡与磁盘读数。"
+      },
+      "reference": "https://github.com/licyk/hanafubuki-ext-performance-monitor",
+      "update_url": "https://github.com/licyk/hanafubuki-ext-performance-monitor/releases/latest/download/latest.json"
     },
     {
       "id": "io.github.licyk.portable-downloader",
