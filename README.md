@@ -1,109 +1,133 @@
-# Hanafubuki extension registry
+# Hanafubuki v2 extension registry
 
 [简体中文](#简体中文)
 
-The list of extensions that [Hanafubuki](https://github.com/licyk/Hanafubuki)'s
-**Marketplace** (Settings > Extensions) shows and installs. Hanafubuki reads
-[`extensions.json`](extensions.json) from this repository's `main` branch.
+Official extension marketplace for [Hanafubuki](https://github.com/licyk/Hanafubuki)
+0.5.0 or newer (the v2 extension system). [`extensions.json`](extensions.json)
+is the canonical catalog; [`registry.json`](registry.json) is a generated,
+byte-identical alias for hosts using that filename. The host must fetch either
+file from the `licyk/hanafubuki-extension` repository's `main` branch.
 
-Being listed here does not mean an extension has been reviewed. Before
-installing, Hanafubuki shows what the package asks for: its publisher, its
-permissions, where it comes from and its SHA-256.
+A listing is not a security review. Only install extensions you trust: extension
+code runs with the access available to the extension runtime and host API.
+Inspect the source and verify the release archive and SHA-256 if in doubt. The
+v2 registry itself does not attest or sign packages or promise a permissions
+review.
 
-## The format
+## Registry format (schema 2)
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "extensions": [
     {
       "id": "com.example.greeter",
       "name": { "en": "Greeter", "zh": "问候" },
       "author": "Example",
       "description": { "en": "Greets you.", "zh": "向你问好。" },
-      "reference": "https://github.com/example/greeter",
-      "download_url": "https://github.com/example/greeter/releases/download/v1.0.0/com.example.greeter-1.0.0.zip",
-      "update_url": "https://github.com/example/greeter/releases/latest/download/latest.json"
+      "homepage": "https://github.com/example/greeter",
+      "packageUrl": "https://github.com/example/greeter/releases/download/v1.0.0/com.example.greeter-1.0.0.zip",
+      "latestVersion": "1.0.0",
+      "minHostVersion": "0.5.0",
+      "updateFeedUrl": "https://github.com/example/greeter/releases/latest/download/latest.json"
     }
   ]
 }
 ```
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `id` | yes | The `id` of the extension's manifest (`hanafubuki-extension.toml`): reverse-DNS, two or more labels of `[a-z0-9-]` joined by dots. A package installed from this entry must have this id. |
-| `name` | yes | Text, or an object of language to text (`en`, `zh`, …). |
-| `author` | yes | The author's name. |
-| `reference` | yes | The source repository's URL. |
-| `description` | no | Text, or an object of language to text. |
-| `download_url` | no | An archive Hanafubuki installs: `.zip`, `.tar`, `.tar.gz`, `.tar.xz` or `.tar.bz2`, usually attached to a GitHub release. |
-| `update_url` | no | The extension's `latest.json`, the same file its manifest's `[update] url` names. |
+All the fields shown are required by this official catalog:
 
-- **Installing:** Hanafubuki installs from `update_url` when there is one,
-  taking the entry for the user's platform and checking its `sha256`, so it
-  always gets the newest version. Otherwise it installs `download_url`.
-- **Neither URL:** an entry with no `update_url` and no `download_url` is
-  listed with its source link only.
-- **Unknown fields** are ignored.
-- **A broken entry**, one missing a required field or naming an id already
-  listed, is skipped. The others still show.
+| Field | Meaning |
+| --- | --- |
+| `id` | Reverse-DNS ID (max 128 bytes), identical to `extension.json`. |
+| `name` | Text or non-empty language map. |
+| `author` | Publisher's name. |
+| `description` | Non-empty `en` and `zh` descriptions. |
+| `homepage` | Canonical HTTPS GitHub repository URL. |
+| `packageUrl` | Exact tag-versioned ZIP URL. Must agree with ID, version and repository. |
+| `latestVersion` | Stable `MAJOR.MINOR.PATCH` version of that archive. |
+| `minHostVersion` | Informational stable host version, at least 0.5.0; the actual extension manifest enforces compatibility. |
+| `updateFeedUrl` | Stable `latest.json` release feed URL, as declared by the extension manifest. Informational for v2 marketplace installation. |
 
-## Adding an extension
+Hanafubuki 0.5.0 installs directly from `packageUrl`. Do **not** link `latest.json`
+there. The old `update_url` key is an alias of `packageUrl` in the v2 host parser;
+using both can cause an entry to be rejected, and pointing `update_url` at a feed
+would install the wrong file. Automatic update behavior depends on the host's
+implementation; this registry's `updateFeedUrl` is only release metadata.
 
-1. Fork this repository and add your entry to `extensions.json`. Keep the
-   entries sorted by `id`.
-2. Run `python scripts/check.py`, which needs only the standard library.
-3. Open a pull request. The same check runs on it.
+## Adding or releasing an extension
 
-A release's `latest.json` lists its packages:
+1. Publish the release from its extension repository after tests pass. Use the
+   exact manifest ID and version and the `v<version>` tag, with a matching ZIP
+   and `latest.json` asset.
+2. Add or update its entry in **`extensions.json`**. Keep the entries sorted by
+   ID and update the version and versioned ZIP URL together.
+3. Run `python scripts/check.py --sync` to regenerate the alias, followed by
+   `python scripts/check.py` and `python -m unittest discover -s scripts -p 'test_*.py'`.
+4. Check the actual release assets and their contents, including archive digest,
+   manifest ID/version and feed. Only then publish the registry change. These
+   offline checks do not prove that an URL is online or an asset trustworthy.
+
+The release `latest.json` remains a feed of package records, for example:
 
 ```json
 [
   {
     "version": "1.0.0",
-    "download_url": "https://…/com.example.greeter-1.0.0.zip",
-    "sha256": "…",
+    "download_url": "https://github.com/example/greeter/releases/download/v1.0.0/com.example.greeter-1.0.0.zip",
+    "sha256": "64 lowercase hexadecimal characters",
     "platform": "any",
     "architecture": "any"
   }
 ]
 ```
 
-`platform` is `windows`, `linux`, `macos` or `any`. `architecture` is
-`x86_64`, `aarch64` or `any`. See the
-[extension author's guide](https://hanafubuki.netlify.app/en/docs/extension-dev)
-for packaging and updates.
-
-`schema/extensions.schema.json` is the JSON Schema of the format, for
-editors.
+Platform values are `windows`, `linux`, `macos` or `any`; architecture values
+are `x86_64`, `aarch64` or `any`. `schema/extensions.schema.json` describes the
+catalog for editors. The standard-library checker also verifies cross-field
+agreement and filename alias parity; CI runs it and its regression tests.
 
 ## 简体中文
 
-[Hanafubuki](https://github.com/licyk/Hanafubuki) 的**扩展市场**（设置 > 扩展）中显示和安装的扩展列表。Hanafubuki 读取本仓库 `main` 分支的 [`extensions.json`](extensions.json)。
+[Hanafubuki](https://github.com/licyk/Hanafubuki) 0.5.0 或以上版本（v2 扩展系统）的
+官方扩展市场目录。[`extensions.json`](extensions.json) 是唯一数据源；
+[`registry.json`](registry.json) 是自动生成、字节一致的别名。宿主应从现有
+`licyk/hanafubuki-extension` 仓库的 `main` 分支读取其中一个文件。
 
-列在这里不代表扩展经过审核。安装前，Hanafubuki 会显示软件包的发布者、所需权限、来源和 SHA-256。
+列出扩展不等于经过安全审核。请只安装信任的扩展，扩展代码具有运行时和宿主 API
+提供的访问能力。必要时检查源码，并验证实际发布包及 SHA-256。目录不负责签名，
+不承诺安装前权限审核。
 
-### 格式
+### v2 格式（schema 2）
 
-| 字段 | 必填 | 含义 |
-| --- | --- | --- |
-| `id` | 是 | 扩展清单（`hanafubuki-extension.toml`）中的 `id`：反向域名格式，由点连接的两个或更多 `[a-z0-9-]` 标签。从该条目安装的软件包必须使用此 id。 |
-| `name` | 是 | 文本，或语言到文本的对象（`en`、`zh` 等）。 |
-| `author` | 是 | 作者名称。 |
-| `reference` | 是 | 源代码仓库的 URL。 |
-| `description` | 否 | 文本，或语言到文本的对象。 |
-| `download_url` | 否 | Hanafubuki 安装的压缩包：`.zip`、`.tar`、`.tar.gz`、`.tar.xz` 或 `.tar.bz2`，通常附在 GitHub Release 中。 |
-| `update_url` | 否 | 扩展的 `latest.json`，即清单中 `[update] url` 指向的文件。 |
+| 字段 | 含义（均必填） |
+| --- | --- |
+| `id` | 反向域名扩展 ID（最多 128 字节），与 `extension.json` 一致。 |
+| `name` | 名称，可为文本或语言映射。 |
+| `author` | 发布者。 |
+| `description` | 非空中英文（`en` 和 `zh`）介绍。 |
+| `homepage` | 规范的 HTTPS GitHub 仓库链接。 |
+| `packageUrl` | 精确的版本 tag ZIP 地址，与仓库、ID、版本必须一致。 |
+| `latestVersion` | 发布包的稳定版本 `MAJOR.MINOR.PATCH`。 |
+| `minHostVersion` | 最低宿主版本元数据（不低于 0.5.0）；具体兼容性由扩展清单决定。 |
+| `updateFeedUrl` | 扩展清单中的 `latest.json` 稳定更新源，仅作发布元数据。 |
 
-- **安装：** 有 `update_url` 时，Hanafubuki 从它安装：选取适用于用户平台的条目并校验其 `sha256`，因此总能得到最新版本。否则安装 `download_url`。
-- **两个 URL 都没有：** 这样的条目只显示源代码链接。
-- **未知字段**会被忽略。
-- **有问题的条目**（缺少必填字段，或 id 已被列出）会被跳过，其余条目照常显示。
+v0.5.0 市场直接安装 `packageUrl` 指向的 ZIP，不能把 `latest.json` 作为该地址。
+宿主解析器将旧的 `update_url` 视为 `packageUrl` 别名，两者同时存在可能导致条目被跳过。
+自动更新是否可用取决于宿主实现，`updateFeedUrl` 本身并不保证自动更新。
 
-### 添加扩展
+### 添加及更新扩展
 
-1. Fork 本仓库，在 `extensions.json` 中添加你的条目，并保持条目按 `id` 排序。
-2. 运行 `python scripts/check.py`（只需要标准库）。
-3. 提交 Pull Request，同样的检查会在其上运行。
+1. 测试通过后，在扩展仓库发布对应 `v<version>` tag 的真实 ZIP 和 `latest.json`。
+2. 只修改 `extensions.json`，同时更新版本号和精确 ZIP 链接，并按 `id` 排序。
+3. 执行 `python scripts/check.py --sync` 重新生成 `registry.json`，再执行
+   `python scripts/check.py` 与 `python -m unittest discover -s scripts -p 'test_*.py'`。
+4. 核对真实发布资产、清单 ID 和版本、SHA-256、更新源均匹配后才发布市场变更。
+   本地检查不联网，不证明链接已发布或资产可信。
 
-打包与更新见[扩展开发指南](https://hanafubuki.netlify.app/docs/extension-dev)。
+发布的 `latest.json` 仍使用 `version`、`download_url`、`sha256`、`platform`、
+`architecture` 字段；平台取 `windows`、`linux`、`macos` 或 `any`，架构取
+`x86_64`、`aarch64` 或 `any`。
+
+`schema/extensions.schema.json` 描述文件格式；标准库检查脚本同时验证跨字段一致性、
+排序、ID 唯一性及两个文件完全一致。CI 执行检查和回归测试。
