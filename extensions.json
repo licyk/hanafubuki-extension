@@ -52,7 +52,7 @@
         "zh": "在 Hanafubuki 中安装、更新和运行 KohakuTerrarium，打开其 Web 界面并进行启动前环境检查。需要 Hanafubuki 0.4.77 及以上版本（低于 0.5）。"
       },
       "reference": "https://github.com/licyk/hanafubuki-ext-kohaku-terrarium",
-      "update_url": "https://github.com/licyk/hanafubuki-ext-kohaku-terrarium/releases/latest/download/latest-0.4.77.json"
+      "update_url": "https://github.com/licyk/hanafubuki-ext-kohaku-terrarium/releases/latest/download/latest.json"
     },
     {
       "id": "io.github.licyk.llama-cpp",
