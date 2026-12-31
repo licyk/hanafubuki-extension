@@ -1,81 +1,54 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/licyk/hanafubuki-extension/main/schema/extensions.schema.json",
-  "title": "Hanafubuki extension registry",
+  "title": "Hanafubuki v2 extension registry",
   "type": "object",
-  "required": [
-    "schema",
-    "extensions"
-  ],
+  "required": ["schema", "extensions"],
+  "additionalProperties": false,
   "properties": {
-    "schema": {
-      "const": 1
-    },
+    "schema": {"const": 2},
     "extensions": {
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/entry"
-      }
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/entry"}
     }
   },
   "$defs": {
+    "nonEmpty": {"type": "string", "pattern": "\\S"},
     "text": {
       "oneOf": [
-        {
-          "type": "string",
-          "minLength": 1
-        },
+        {"$ref": "#/$defs/nonEmpty"},
         {
           "type": "object",
           "minProperties": 1,
-          "additionalProperties": {
-            "type": "string",
-            "minLength": 1
-          }
+          "propertyNames": {"pattern": "\\S"},
+          "additionalProperties": {"$ref": "#/$defs/nonEmpty"}
         }
-      ],
-      "description": "Text, or an object of language code to text (en, zh, ...)."
+      ]
     },
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
     "entry": {
       "type": "object",
-      "required": [
-        "id",
-        "name",
-        "author",
-        "reference"
-      ],
+      "required": ["id", "name", "author", "description", "homepage", "packageUrl", "latestVersion", "minHostVersion", "updateFeedUrl"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "type": "string",
-          "maxLength": 128,
-          "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
-          "description": "The extension manifest's id: reverse-DNS, two or more labels of [a-z0-9-] joined by dots."
-        },
-        "name": {
-          "$ref": "#/$defs/text"
-        },
-        "author": {
-          "type": "string",
-          "minLength": 1
-        },
+        "id": {"type": "string", "maxLength": 128, "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"},
+        "name": {"$ref": "#/$defs/text"},
+        "author": {"$ref": "#/$defs/nonEmpty"},
         "description": {
-          "$ref": "#/$defs/text"
+          "type": "object",
+          "required": ["en", "zh"],
+          "additionalProperties": {"$ref": "#/$defs/nonEmpty"}
         },
-        "reference": {
+        "homepage": {"type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+$"},
+        "packageUrl": {
           "type": "string",
-          "pattern": "^https?://",
-          "description": "The source repository."
+          "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+/releases/download/v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)/[a-z0-9.-]+\\.zip$",
+          "description": "The exact v2 release ZIP, not the update feed. The offline checker also validates ID/version/repository agreement."
         },
-        "download_url": {
-          "type": "string",
-          "pattern": "^https?://",
-          "description": "An installable archive: .zip, .tar, .tar.gz, .tar.xz or .tar.bz2."
-        },
-        "update_url": {
-          "type": "string",
-          "pattern": "^https?://",
-          "description": "The extension's latest.json."
-        }
+        "latestVersion": {"$ref": "#/$defs/version"},
+        "minHostVersion": {"$ref": "#/$defs/version", "description": "Metadata: v2 requires 0.5.0 or later, enforced by the offline checker and package manifest."},
+        "updateFeedUrl": {"type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+/releases/latest/download/latest\\.json$", "description": "Release feed metadata; never a direct install URL."}
       }
     }
   }
