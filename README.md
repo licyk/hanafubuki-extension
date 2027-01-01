@@ -3,7 +3,7 @@
 [简体中文](#简体中文)
 
 Official extension marketplace for [Hanafubuki](https://github.com/licyk/Hanafubuki)
-0.5.0 or newer (the v2 extension system). [`extensions.json`](extensions.json)
+0.5.0 or newer (the v2 extension system). The extensions currently listed require Hanafubuki 0.5.3 or newer. [`extensions.json`](extensions.json)
 is the canonical catalog; [`registry.json`](registry.json) is a generated,
 byte-identical alias for hosts using that filename. The host must fetch either
 file from the `licyk/hanafubuki-extension` repository's `main` branch.
@@ -47,13 +47,12 @@ All the fields shown are required by this official catalog:
 | `packageUrl` | Exact tag-versioned ZIP URL. Must agree with ID, version and repository. |
 | `latestVersion` | Stable `MAJOR.MINOR.PATCH` version of that archive. |
 | `minHostVersion` | Informational stable host version, at least 0.5.0; the actual extension manifest enforces compatibility. |
-| `updateFeedUrl` | Stable `latest.json` release feed URL, as declared by the extension manifest. Informational for v2 marketplace installation. |
+| `updateFeedUrl` | Stable `latest.json` release feed URL, as declared by the extension manifest. Used by the host for update checks; it is not the package archive URL. |
 
 Hanafubuki 0.5.0 installs directly from `packageUrl`. Do **not** link `latest.json`
 there. The old `update_url` key is an alias of `packageUrl` in the v2 host parser;
 using both can cause an entry to be rejected, and pointing `update_url` at a feed
-would install the wrong file. Automatic update behavior depends on the host's
-implementation; this registry's `updateFeedUrl` is only release metadata.
+would install the wrong file. Hanafubuki 0.5.3 separates update checks from package installation and uses `updateFeedUrl` for release metadata.
 
 ## Adding or releasing an extension
 
@@ -90,7 +89,7 @@ agreement and filename alias parity; CI runs it and its regression tests.
 ## 简体中文
 
 [Hanafubuki](https://github.com/licyk/Hanafubuki) 0.5.0 或以上版本（v2 扩展系统）的
-官方扩展市场目录。[`extensions.json`](extensions.json) 是唯一数据源；
+官方扩展市场目录。当前收录扩展要求宿主 0.5.3 或以上版本。[`extensions.json`](extensions.json) 是唯一数据源；
 [`registry.json`](registry.json) 是自动生成、字节一致的别名。宿主应从现有
 `licyk/hanafubuki-extension` 仓库的 `main` 分支读取其中一个文件。
 
@@ -110,7 +109,7 @@ agreement and filename alias parity; CI runs it and its regression tests.
 | `packageUrl` | 精确的版本 tag ZIP 地址，与仓库、ID、版本必须一致。 |
 | `latestVersion` | 发布包的稳定版本 `MAJOR.MINOR.PATCH`。 |
 | `minHostVersion` | 最低宿主版本元数据（不低于 0.5.0）；具体兼容性由扩展清单决定。 |
-| `updateFeedUrl` | 扩展清单中的 `latest.json` 稳定更新源，仅作发布元数据。 |
+| `updateFeedUrl` | 扩展清单中的 `latest.json` 稳定更新源，用于宿主检查更新，不作为安装包地址。 |
 
 v0.5.0 市场直接安装 `packageUrl` 指向的 ZIP，不能把 `latest.json` 作为该地址。
 宿主解析器将旧的 `update_url` 视为 `packageUrl` 别名，两者同时存在可能导致条目被跳过。
