@@ -64,8 +64,8 @@
         "zh": "下载并统一管理受支持 WebUI 实例的模型。需要 Hanafubuki 0.5.5 及以上版本（v2 扩展系统）。"
       },
       "homepage": "https://github.com/licyk/hanafubuki-ext-hanakura",
-      "packageUrl": "https://github.com/licyk/hanafubuki-ext-hanakura/releases/download/v0.2.0/io.github.licyk.hanakura-0.2.0.zip",
-      "latestVersion": "0.2.0",
+      "packageUrl": "https://github.com/licyk/hanafubuki-ext-hanakura/releases/download/v0.2.1/io.github.licyk.hanakura-0.2.1.zip",
+      "latestVersion": "0.2.1",
       "minHostVersion": "0.5.5",
       "updateFeedUrl": "https://github.com/licyk/hanafubuki-ext-hanakura/releases/latest/download/latest.json"
     },
