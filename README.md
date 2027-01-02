@@ -3,7 +3,7 @@
 [简体中文](#简体中文)
 
 Official extension marketplace for [Hanafubuki](https://github.com/licyk/Hanafubuki)
-0.5.0 or newer (the v2 extension system). The extensions currently listed require Hanafubuki 0.5.3 or 0.5.4 or newer, as recorded per entry; Hanafubuki 0.5.4 or newer is recommended. [`extensions.json`](extensions.json)
+0.5.0 or newer (the v2 extension system). The extensions currently listed require Hanafubuki 0.5.3, 0.5.4 or 0.5.5 or newer, as recorded per entry; Hanafubuki 0.5.5 or newer is recommended. [`extensions.json`](extensions.json)
 is the canonical catalog; [`registry.json`](registry.json) is a generated,
 byte-identical alias for hosts using that filename. The host must fetch either
 file from the `licyk/hanafubuki-extension` repository's `main` branch.
@@ -89,7 +89,7 @@ agreement and filename alias parity; CI runs it and its regression tests.
 ## 简体中文
 
 [Hanafubuki](https://github.com/licyk/Hanafubuki) 0.5.0 或以上版本（v2 扩展系统）的
-官方扩展市场目录。当前收录扩展最低宿主要求为 0.5.3 或 0.5.4，详见各条目的 minHostVersion；推荐使用 0.5.4 或以上版本。[`extensions.json`](extensions.json) 是唯一数据源；
+官方扩展市场目录。当前收录扩展最低宿主要求为 0.5.3、0.5.4 或 0.5.5，详见各条目的 minHostVersion；推荐使用 0.5.5 或以上版本。[`extensions.json`](extensions.json) 是唯一数据源；
 [`registry.json`](registry.json) 是自动生成、字节一致的别名。宿主应从现有
 `licyk/hanafubuki-extension` 仓库的 `main` 分支读取其中一个文件。
 

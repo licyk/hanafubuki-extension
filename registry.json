@@ -60,13 +60,13 @@
       },
       "author": "licyk",
       "description": {
-        "en": "Download and manage models across supported WebUI instances. Requires Hanafubuki 0.5.4 or newer (v2 extension system).",
-        "zh": "下载并统一管理受支持 WebUI 实例的模型。需要 Hanafubuki 0.5.4 及以上版本（v2 扩展系统）。"
+        "en": "Download and manage models across supported WebUI instances. Requires Hanafubuki 0.5.5 or newer (v2 extension system).",
+        "zh": "下载并统一管理受支持 WebUI 实例的模型。需要 Hanafubuki 0.5.5 及以上版本（v2 扩展系统）。"
       },
       "homepage": "https://github.com/licyk/hanafubuki-ext-hanakura",
       "packageUrl": "https://github.com/licyk/hanafubuki-ext-hanakura/releases/download/v0.2.0/io.github.licyk.hanakura-0.2.0.zip",
       "latestVersion": "0.2.0",
-      "minHostVersion": "0.5.4",
+      "minHostVersion": "0.5.5",
       "updateFeedUrl": "https://github.com/licyk/hanafubuki-ext-hanakura/releases/latest/download/latest.json"
     },
     {
@@ -139,13 +139,13 @@
       },
       "author": "licyk",
       "description": {
-        "en": "Interrogate and caption the images belonging to managed WebUI instances. Requires Hanafubuki 0.5.4 or newer (v2 extension system).",
-        "zh": "查看并反推宿主管理的 WebUI 实例生成的图像。需要 Hanafubuki 0.5.4 及以上版本（v2 扩展系统）。"
+        "en": "Interrogate and caption the images belonging to managed WebUI instances. Requires Hanafubuki 0.5.5 or newer (v2 extension system).",
+        "zh": "查看并反推宿主管理的 WebUI 实例生成的图像。需要 Hanafubuki 0.5.5 及以上版本（v2 扩展系统）。"
       },
       "homepage": "https://github.com/licyk/hanafubuki-ext-omokage",
       "packageUrl": "https://github.com/licyk/hanafubuki-ext-omokage/releases/download/v0.2.0/io.github.licyk.omokage-0.2.0.zip",
       "latestVersion": "0.2.0",
-      "minHostVersion": "0.5.4",
+      "minHostVersion": "0.5.5",
       "updateFeedUrl": "https://github.com/licyk/hanafubuki-ext-omokage/releases/latest/download/latest.json"
     },
     {
